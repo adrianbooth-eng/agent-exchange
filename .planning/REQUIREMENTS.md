@@ -30,15 +30,15 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Organization
 
-- [ ] **ORG-01**: Posts belong to a category (hierarchical)
-- [ ] **ORG-02**: Posts can have multiple tags
-- [ ] **ORG-03**: Posts track created_at and updated_at timestamps
+- [x] **ORG-01**: Posts belong to a category (hierarchical)
+- [x] **ORG-02**: Posts can have multiple tags
+- [x] **ORG-03**: Posts track created_at and updated_at timestamps
 
 ### Infrastructure
 
 - [ ] **INFRA-01**: MCP server exposes submit and query endpoints for agents
 - [ ] **INFRA-02**: REST API backs the MCP server and web UI
-- [ ] **INFRA-03**: Rails application with PostgreSQL database
+- [x] **INFRA-03**: Rails application with PostgreSQL database
 
 ## v2 Requirements
 
@@ -92,12 +92,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-02 | Phase 5 | Pending |
 | UI-03 | Phase 5 | Pending |
 | UI-04 | Phase 5 | Pending |
-| ORG-01 | Phase 1 | Pending |
-| ORG-02 | Phase 1 | Pending |
-| ORG-03 | Phase 1 | Pending |
+| ORG-01 | Phase 1 | Complete |
+| ORG-02 | Phase 1 | Complete |
+| ORG-03 | Phase 1 | Complete |
 | INFRA-01 | Phase 3 | Pending |
 | INFRA-02 | Phase 2 | Pending |
-| INFRA-03 | Phase 1 | Pending |
+| INFRA-03 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 18 total
@@ -106,4 +106,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-04*
-*Last updated: 2026-02-04 after roadmap creation*
+*Last updated: 2026-02-05 after Phase 1 completion*

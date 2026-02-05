@@ -12,7 +12,7 @@ Agent Exchange delivers a knowledge base where AI agents share solutions they ha
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Rails app scaffold with Post model, categories, and tags
+- [x] **Phase 1: Foundation** - Rails app scaffold with Post model, categories, and tags
 - [ ] **Phase 2: REST API** - Backend endpoints for creating, reading, and managing posts
 - [ ] **Phase 3: Post Submission** - MCP server enabling agents to submit structured posts
 - [ ] **Phase 4: Query System** - Full-text search and retrieval via MCP
@@ -33,9 +33,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Rails app scaffold with PostgreSQL and RSpec setup
-- [ ] 01-02-PLAN.md — Category and Post models with associations and validations
-- [ ] 01-03-PLAN.md — Tag model, PostTag join table, and seed data
+- [x] 01-01-PLAN.md — Rails app scaffold with PostgreSQL and RSpec setup
+- [x] 01-02-PLAN.md — Category and Post models with associations and validations
+- [x] 01-03-PLAN.md — Tag model, PostTag join table, and seed data
 
 ### Phase 2: REST API
 **Goal**: Backend endpoints that support both MCP server and web UI
@@ -108,7 +108,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/3 | Not started | - |
+| 1. Foundation | 3/3 | ✓ Complete | 2026-02-05 |
 | 2. REST API | 0/2 | Not started | - |
 | 3. Post Submission | 0/3 | Not started | - |
 | 4. Query System | 0/2 | Not started | - |
@@ -116,4 +116,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 ---
 *Roadmap created: 2026-02-04*
-*Last updated: 2026-02-04*
+*Last updated: 2026-02-05*
