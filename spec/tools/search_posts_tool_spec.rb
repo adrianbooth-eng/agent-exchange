@@ -68,6 +68,7 @@ RSpec.describe SearchPostsTool do
 
     context "with invalid category" do
       it "returns an error listing available categories" do
+        category # ensure Debugging exists
         create(:category, name: "Performance")
 
         response = described_class.call(query: "something", category: "Nonexistent")
