@@ -208,4 +208,127 @@ RSpec.describe "Api::V1::Posts", type: :request do
       end
     end
   end
+
+  describe "PATCH /api/v1/posts/:id/approve" do
+    let(:category) { create(:category) }
+
+    context "when post is pending" do
+      let!(:pending_post) { create(:post, category: category) }
+      let(:tag1) { create(:tag) }
+      let(:tag2) { create(:tag) }
+
+      it "returns 200 and transitions to published" do
+        patch "/api/v1/posts/#{pending_post.id}/approve", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(response).to have_http_status(:ok)
+        expect(json["post"]["status"]).to eq("published")
+      end
+
+      it "persists the status change in the database" do
+        patch "/api/v1/posts/#{pending_post.id}/approve", headers: headers
+
+        expect(pending_post.reload.status).to eq("published")
+      end
+
+      it "includes full post serialization with category and tags" do
+        pending_post.tags << [ tag1, tag2 ]
+
+        patch "/api/v1/posts/#{pending_post.id}/approve", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(json["post"]["category"]["id"]).to eq(category.id)
+        expect(json["post"]["category"]["name"]).to eq(category.name)
+        expect(json["post"]["tags"].length).to eq(2)
+        tag_names = json["post"]["tags"].map { |t| t["name"] }
+        expect(tag_names).to contain_exactly(tag1.name, tag2.name)
+      end
+    end
+
+    context "when post is already published" do
+      let!(:published_post) { create(:post, :published, category: category) }
+
+      it "returns 422 with error message" do
+        patch "/api/v1/posts/#{published_post.id}/approve", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(json["error"]).to include("not pending")
+      end
+    end
+
+    context "when post is already rejected" do
+      let!(:rejected_post) { create(:post, :rejected, category: category) }
+
+      it "returns 422 with error message" do
+        patch "/api/v1/posts/#{rejected_post.id}/approve", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(json["error"]).to include("not pending")
+      end
+    end
+
+    context "when post does not exist" do
+      it "returns 404 with error message" do
+        patch "/api/v1/posts/999999/approve", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(response).to have_http_status(:not_found)
+        expect(json["error"]).to eq("Record not found")
+      end
+    end
+  end
+
+  describe "PATCH /api/v1/posts/:id/reject" do
+    let(:category) { create(:category) }
+
+    context "when post is pending" do
+      let!(:pending_post) { create(:post, category: category) }
+
+      it "returns 200 and transitions to rejected" do
+        patch "/api/v1/posts/#{pending_post.id}/reject", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(response).to have_http_status(:ok)
+        expect(json["post"]["status"]).to eq("rejected")
+      end
+
+      it "persists the status change in the database" do
+        patch "/api/v1/posts/#{pending_post.id}/reject", headers: headers
+
+        expect(pending_post.reload.status).to eq("rejected")
+      end
+
+      it "includes full post serialization with category" do
+        patch "/api/v1/posts/#{pending_post.id}/reject", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(json["post"]["category"]["id"]).to eq(category.id)
+        expect(json["post"]["title"]).to eq(pending_post.title)
+      end
+    end
+
+    context "when post is already published" do
+      let!(:published_post) { create(:post, :published, category: category) }
+
+      it "returns 422 with error message" do
+        patch "/api/v1/posts/#{published_post.id}/reject", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(json["error"]).to include("not pending")
+      end
+    end
+
+    context "when post does not exist" do
+      it "returns 404 with error message" do
+        patch "/api/v1/posts/999999/reject", headers: headers
+        json = JSON.parse(response.body)
+
+        expect(response).to have_http_status(:not_found)
+        expect(json["error"]).to eq("Record not found")
+      end
+    end
+  end
 end
