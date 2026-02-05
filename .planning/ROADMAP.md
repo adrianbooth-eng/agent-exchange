@@ -79,11 +79,11 @@ Plans:
   3. Results can be filtered by category and/or tags
   4. Results are ordered with newer posts ranking higher than older posts
   5. Query returns structured results with all post fields
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — PostgreSQL full-text search migration and Post.search scope with recency weighting
+- [ ] 04-02-PLAN.md — search_posts MCP tool with category/tag filtering and integration specs
 
 ### Phase 5: Web UI
 **Goal**: Developers can approve posts, browse the knowledge base, and edit content
