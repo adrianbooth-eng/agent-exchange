@@ -3,6 +3,8 @@ module Api
     class PostsController < BaseController
       VALID_STATUSES = %w[pending published rejected].freeze
 
+      before_action :find_post, only: [ :approve, :reject ]
+
       def index
         if params[:status].present?
           unless VALID_STATUSES.include?(params[:status])
@@ -30,7 +32,31 @@ module Api
         end
       end
 
+      def approve
+        unless @post.pending?
+          return render json: { error: "Post is not pending. Current status: #{@post.status}" },
+                        status: :unprocessable_entity
+        end
+
+        @post.published!
+        render json: { post: post_json(@post) }
+      end
+
+      def reject
+        unless @post.pending?
+          return render json: { error: "Post is not pending. Current status: #{@post.status}" },
+                        status: :unprocessable_entity
+        end
+
+        @post.rejected!
+        render json: { post: post_json(@post) }
+      end
+
       private
+
+      def find_post
+        @post = Post.includes(:category, :tags).find(params[:id])
+      end
 
       def post_params
         params.require(:post).permit(:title, :symptoms, :investigation, :root_cause, :solution, :category_id, tag_ids: [])

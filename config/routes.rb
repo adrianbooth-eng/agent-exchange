@@ -4,7 +4,12 @@ Rails.application.routes.draw do
   # API v1 namespace
   namespace :api do
     namespace :v1 do
-      resources :posts, only: [ :index, :create ]
+      resources :posts, only: [ :index, :create ] do
+        member do
+          patch :approve
+          patch :reject
+        end
+      end
     end
   end
 
