@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_05_201437) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_05_221951) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -39,12 +39,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_05_201437) do
     t.datetime "created_at", null: false
     t.text "investigation"
     t.text "root_cause"
+    t.tsvector "search_vector"
     t.text "solution"
     t.integer "status", default: 0, null: false
     t.text "symptoms"
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.index ["category_id"], name: "index_posts_on_category_id"
+    t.index ["search_vector"], name: "index_posts_on_search_vector", using: :gin
     t.index ["status"], name: "index_posts_on_status"
   end
 
