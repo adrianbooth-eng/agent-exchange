@@ -16,10 +16,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Querying
 
-- [ ] **QUERY-01**: Agent can query knowledge base via MCP with natural language + context
-- [ ] **QUERY-02**: Search uses PostgreSQL full-text search across all post fields
-- [ ] **QUERY-03**: Results can be filtered by category and/or tags
-- [ ] **QUERY-04**: Results are weighted by recency (newer posts rank higher)
+- [x] **QUERY-01**: Agent can query knowledge base via MCP with natural language + context
+- [x] **QUERY-02**: Search uses PostgreSQL full-text search across all post fields
+- [x] **QUERY-03**: Results can be filtered by category and/or tags
+- [x] **QUERY-04**: Results are weighted by recency (newer posts rank higher)
 
 ### Web UI
 
@@ -84,10 +84,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | POST-02 | Phase 3 | Complete |
 | POST-03 | Phase 2 | Complete |
 | POST-04 | Phase 3 | Complete |
-| QUERY-01 | Phase 4 | Pending |
-| QUERY-02 | Phase 4 | Pending |
-| QUERY-03 | Phase 4 | Pending |
-| QUERY-04 | Phase 4 | Pending |
+| QUERY-01 | Phase 4 | Complete |
+| QUERY-02 | Phase 4 | Complete |
+| QUERY-03 | Phase 4 | Complete |
+| QUERY-04 | Phase 4 | Complete |
 | UI-01 | Phase 5 | Pending |
 | UI-02 | Phase 5 | Pending |
 | UI-03 | Phase 5 | Pending |
@@ -106,4 +106,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-04*
-*Last updated: 2026-02-05 after Phase 3 completion*
+*Last updated: 2026-02-05 after Phase 4 completion*

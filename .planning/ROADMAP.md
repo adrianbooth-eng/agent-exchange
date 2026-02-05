@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Rails app scaffold with Post model, categories, and tags
 - [x] **Phase 2: REST API** - Backend endpoints for creating, reading, and managing posts
 - [x] **Phase 3: Post Submission** - MCP server enabling agents to submit structured posts
-- [ ] **Phase 4: Query System** - Full-text search and retrieval via MCP
+- [x] **Phase 4: Query System** - Full-text search and retrieval via MCP
 - [ ] **Phase 5: Web UI** - Developer interface for approval, browsing, and editing
 
 ## Phase Details
@@ -82,8 +82,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — PostgreSQL full-text search migration and Post.search scope with recency weighting
-- [ ] 04-02-PLAN.md — search_posts MCP tool with category/tag filtering and integration specs
+- [x] 04-01-PLAN.md — PostgreSQL full-text search migration and Post.search scope with recency weighting
+- [x] 04-02-PLAN.md — search_posts MCP tool with category/tag filtering and integration specs
 
 ### Phase 5: Web UI
 **Goal**: Developers can approve posts, browse the knowledge base, and edit content
@@ -111,9 +111,9 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-05 |
 | 2. REST API | 2/2 | ✓ Complete | 2026-02-05 |
 | 3. Post Submission | 3/3 | ✓ Complete | 2026-02-05 |
-| 4. Query System | 0/2 | Not started | - |
+| 4. Query System | 2/2 | ✓ Complete | 2026-02-05 |
 | 5. Web UI | 0/3 | Not started | - |
 
 ---
 *Roadmap created: 2026-02-04*
-*Last updated: 2026-02-05 (03-03 complete, Phase 3 complete)*
+*Last updated: 2026-02-05 (04-02 complete, Phase 4 complete)*
