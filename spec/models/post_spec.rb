@@ -68,4 +68,78 @@ RSpec.describe Post, type: :model do
       expect(post.solution).to be_nil
     end
   end
+
+  describe ".search" do
+    let(:category) { create(:category) }
+
+    it "returns posts matching a term in the title" do
+      post = create(:post, :published, title: "Kubernetes pod crashloop", category: category)
+      results = Post.search("kubernetes")
+      expect(results).to include(post)
+    end
+
+    it "returns posts matching a term in symptoms" do
+      post = create(:post, :published, title: "Generic issue", symptoms: "intermittent latency spikes", category: category)
+      results = Post.search("latency")
+      expect(results).to include(post)
+    end
+
+    it "returns posts matching a term in investigation" do
+      post = create(:post, :published, title: "Generic issue", investigation: "traced the deadlock in connection pool", category: category)
+      results = Post.search("deadlock")
+      expect(results).to include(post)
+    end
+
+    it "returns posts matching a term in root_cause" do
+      post = create(:post, :published, title: "Generic issue", root_cause: "memory leak in serializer", category: category)
+      results = Post.search("serializer")
+      expect(results).to include(post)
+    end
+
+    it "returns posts matching a term in solution" do
+      post = create(:post, :published, title: "Generic issue", solution: "upgraded the redis client gem", category: category)
+      results = Post.search("redis")
+      expect(results).to include(post)
+    end
+
+    it "returns only published posts" do
+      published = create(:post, :published, title: "Elasticsearch timeout fix", category: category)
+      pending_post = create(:post, title: "Elasticsearch pending fix", category: category)
+      rejected = create(:post, :rejected, title: "Elasticsearch rejected fix", category: category)
+
+      results = Post.search("elasticsearch")
+      expect(results).to include(published)
+      expect(results).not_to include(pending_post)
+      expect(results).not_to include(rejected)
+    end
+
+    it "returns an empty relation when no matches found" do
+      create(:post, :published, title: "Something unrelated", category: category)
+      results = Post.search("zyxwvutsrqp")
+      expect(results).to be_empty
+      expect(results).to be_a(ActiveRecord::Relation)
+    end
+
+    it "ranks a post with the term in title higher than one with it only in investigation" do
+      title_post = create(:post, :published, title: "Debugging segfault errors", investigation: "unrelated", category: category)
+      investigation_post = create(:post, :published, title: "Unrelated topic", investigation: "found a segfault in the native extension", category: category)
+
+      results = Post.search("segfault")
+      expect(results.index(title_post)).to be < results.index(investigation_post)
+    end
+
+    it "when relevance is similar, ranks a newer post higher than an older post" do
+      old_post = create(:post, :published, title: "Nginx timeout configuration", created_at: 30.days.ago, category: category)
+      new_post = create(:post, :published, title: "Nginx timeout configuration", created_at: 1.day.ago, category: category)
+
+      results = Post.search("nginx timeout")
+      expect(results.index(new_post)).to be < results.index(old_post)
+    end
+
+    it "returns Post.none when query is blank" do
+      create(:post, :published, title: "Some post", category: category)
+      expect(Post.search("")).to be_empty
+      expect(Post.search(nil)).to be_empty
+    end
+  end
 end
