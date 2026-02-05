@@ -4,6 +4,6 @@ Rails.application.config.after_initialize do
     name: "agent_exchange",
     version: "1.0.0",
     description: "Agent Exchange knowledge base - submit and query solutions discovered by AI agents",
-    tools: [SubmitPostTool, DraftPostTool]
+    tools: [SubmitPostTool, DraftPostTool, SearchPostsTool]
   )
 end
