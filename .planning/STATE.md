@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-02-04)
 
 **Core value:** Agents stop rediscovering solutions - when one agent figures something out, that knowledge becomes available to every other agent on the team.
-**Current focus:** Phase 2 - REST API
+**Current focus:** Phase 2 complete - REST API
 
 ## Current Position
 
 Phase: 2 of 5 (REST API)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-05 - Completed 02-01-PLAN.md
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-05 - Completed 02-02-PLAN.md
 
-Progress: [####......] 31%
+Progress: [####......] 38%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: 3min
-- Total execution time: 12min
+- Total execution time: 14min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 3/3 | 9min | 3min |
-| 2. REST API | 1/2 | 3min | 3min |
+| 2. REST API | 2/2 | 5min | 2.5min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3min), 01-02 (3min), 01-03 (3min), 02-01 (3min)
+- Last 5 plans: 01-02 (3min), 01-03 (3min), 02-01 (3min), 02-02 (2min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -56,6 +56,9 @@ Recent decisions affecting current work:
 - Manual post_json helper for serialization (no serializer gem needed yet)
 - Status param validated server-side with 400 for invalid values
 - Status not permitted in create params (always defaults to pending)
+- rescue_from ActiveRecord::RecordNotFound in BaseController for reusable 404 handling
+- Enum bang methods (published!, rejected!) for atomic status transitions
+- Guard clause pattern for status transition validation (unless pending? return 422)
 
 ### Pending Todos
 
@@ -68,5 +71,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 02-01-PLAN.md (Posts API create and index)
+Stopped at: Completed 02-02-PLAN.md (Posts approve and reject actions)
 Resume file: None

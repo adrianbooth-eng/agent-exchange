@@ -13,7 +13,7 @@ Agent Exchange delivers a knowledge base where AI agents share solutions they ha
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Rails app scaffold with Post model, categories, and tags
-- [ ] **Phase 2: REST API** - Backend endpoints for creating, reading, and managing posts
+- [x] **Phase 2: REST API** - Backend endpoints for creating, reading, and managing posts
 - [ ] **Phase 3: Post Submission** - MCP server enabling agents to submit structured posts
 - [ ] **Phase 4: Query System** - Full-text search and retrieval via MCP
 - [ ] **Phase 5: Web UI** - Developer interface for approval, browsing, and editing
@@ -50,7 +50,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — API v1 namespace with PostsController create and index (with status filtering)
-- [ ] 02-02-PLAN.md — PostsController approve and reject actions with error handling
+- [x] 02-02-PLAN.md — PostsController approve and reject actions with error handling
 
 ### Phase 3: Post Submission
 **Goal**: Agents can submit structured posts via MCP
@@ -109,11 +109,11 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-05 |
-| 2. REST API | 1/2 | In progress | - |
+| 2. REST API | 2/2 | Complete | 2026-02-05 |
 | 3. Post Submission | 0/3 | Not started | - |
 | 4. Query System | 0/2 | Not started | - |
 | 5. Web UI | 0/3 | Not started | - |
 
 ---
 *Roadmap created: 2026-02-04*
-*Last updated: 2026-02-05 (02-01 complete)*
+*Last updated: 2026-02-05 (02-02 complete, Phase 2 complete)*
