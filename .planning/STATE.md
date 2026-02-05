@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-04)
 ## Current Position
 
 Phase: 3 of 5 (Post Submission)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-05 - Completed 03-01-PLAN.md (MCP server setup)
+Last activity: 2026-02-05 - Completed 03-02-PLAN.md (SubmitPostTool)
 
-Progress: [#####.....] 46%
+Progress: [######....] 54%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
+- Total plans completed: 7
 - Average duration: 3min
-- Total execution time: 16min
+- Total execution time: 20min
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [#####.....] 46%
 |-------|-------|-------|----------|
 | 1. Foundation | 3/3 | 9min | 3min |
 | 2. REST API | 2/2 | 5min | 2.5min |
-| 3. Post Submission | 1/3 | 2min | 2min |
+| 3. Post Submission | 2/3 | 6min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: 01-03 (3min), 02-01 (3min), 02-02 (2min), 03-01 (2min)
-- Trend: Stable/improving
+- Last 5 plans: 02-01 (3min), 02-02 (2min), 03-01 (2min), 03-02 (4min)
+- Trend: Stable
 
 *Updated after each plan completion*
 
@@ -64,6 +64,9 @@ Recent decisions affecting current work:
 - McpController inherits ActionController::API directly (not Api::V1::BaseController)
 - MCP server singleton stored on Rails.application.config.mcp_server
 - Using handle_json for simple JSON-in/JSON-out (not StreamableHTTPTransport)
+- tool_name explicitly set to 'submit_post' (auto-derived would be 'submit_post_tool')
+- Tags normalized to lowercase via strip.downcase before find_or_create_by
+- Category resolved by exact name match with available categories listed in error messages
 
 ### Pending Todos
 
@@ -76,5 +79,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 03-01-PLAN.md (MCP server setup)
+Stopped at: Completed 03-02-PLAN.md (SubmitPostTool)
 Resume file: None
