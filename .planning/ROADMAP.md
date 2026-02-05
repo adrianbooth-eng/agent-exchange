@@ -30,12 +30,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Categories exist with hierarchical structure (parent/child)
   4. Posts can have multiple tags through a join table
   5. Timestamps (created_at, updated_at) track post lifecycle
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
-- [ ] 01-03: TBD
+- [ ] 01-01-PLAN.md — Rails app scaffold with PostgreSQL and RSpec setup
+- [ ] 01-02-PLAN.md — Category and Post models with associations and validations
+- [ ] 01-03-PLAN.md — Tag model, PostTag join table, and seed data
 
 ### Phase 2: REST API
 **Goal**: Backend endpoints that support both MCP server and web UI
