@@ -49,7 +49,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — API v1 namespace with PostsController create and index (with status filtering)
+- [x] 02-01-PLAN.md — API v1 namespace with PostsController create and index (with status filtering)
 - [ ] 02-02-PLAN.md — PostsController approve and reject actions with error handling
 
 ### Phase 3: Post Submission
@@ -109,11 +109,11 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-02-05 |
-| 2. REST API | 0/2 | Not started | - |
+| 2. REST API | 1/2 | In progress | - |
 | 3. Post Submission | 0/3 | Not started | - |
 | 4. Query System | 0/2 | Not started | - |
 | 5. Web UI | 0/3 | Not started | - |
 
 ---
 *Roadmap created: 2026-02-04*
-*Last updated: 2026-02-05*
+*Last updated: 2026-02-05 (02-01 complete)*
