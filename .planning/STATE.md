@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-04)
 
 ## Current Position
 
-Phase: 3 of 5 (Post Submission) - COMPLETE
-Plan: 3 of 3 in current phase
-Status: Phase complete, verified
-Last activity: 2026-02-05 - Phase 3 verified
+Phase: 4 of 5 (Query System) - In progress
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-05 - Completed 04-01-PLAN.md
 
-Progress: [######....] 61%
+Progress: [#########....] 69%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
+- Total plans completed: 9
 - Average duration: 3min
-- Total execution time: 23min
+- Total execution time: 28min
 
 **By Phase:**
 
@@ -30,10 +30,11 @@ Progress: [######....] 61%
 | 1. Foundation | 3/3 | 9min | 3min |
 | 2. REST API | 2/2 | 5min | 2.5min |
 | 3. Post Submission | 3/3 | 9min | 3min |
+| 4. Query System | 1/2 | 5min | 5min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (2min), 03-01 (2min), 03-02 (4min), 03-03 (3min)
-- Trend: Stable
+- Last 5 plans: 03-01 (2min), 03-02 (4min), 03-03 (3min), 04-01 (5min)
+- Trend: Stable (04-01 slightly longer due to schema format switch)
 
 *Updated after each plan completion*
 
@@ -70,6 +71,11 @@ Recent decisions affecting current work:
 - DraftPostTool returns text response only - no database writes during drafting
 - Draft-then-submit two-step workflow: draft_post for structuring, submit_post for persisting
 - Tag validation in draft is advisory only - shows existing vs new breakdown without blocking
+- Switched to structure.sql schema format to preserve PostgreSQL triggers and functions
+- BEFORE INSERT/UPDATE trigger for automatic search_vector population (no app-level callback)
+- Search weights: title (A), symptoms/root_cause/solution (B), investigation (C)
+- Recency factor: inverse day-age decay 1/(1 + days_old) added to ts_rank score
+- connection.quote for query sanitization in search scope
 
 ### Pending Todos
 
@@ -82,5 +88,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Phase 3 complete and verified
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None
