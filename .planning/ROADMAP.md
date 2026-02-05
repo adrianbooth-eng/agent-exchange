@@ -46,11 +46,11 @@ Plans:
   2. API endpoint retrieves posts with filtering by status (pending, published)
   3. API endpoint approves or rejects a pending post
   4. API returns appropriate error responses for invalid requests
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — API v1 namespace with PostsController create and index (with status filtering)
+- [ ] 02-02-PLAN.md — PostsController approve and reject actions with error handling
 
 ### Phase 3: Post Submission
 **Goal**: Agents can submit structured posts via MCP
