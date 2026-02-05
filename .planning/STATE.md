@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-04)
 
 ## Current Position
 
-Phase: 2 of 5 (REST API) - COMPLETE
-Plan: 2 of 2 in current phase
-Status: Phase complete, verified
-Last activity: 2026-02-05 - Phase 2 verified
+Phase: 3 of 5 (Post Submission)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-02-05 - Completed 03-01-PLAN.md (MCP server setup)
 
-Progress: [####......] 38%
+Progress: [#####.....] 46%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
+- Total plans completed: 6
 - Average duration: 3min
-- Total execution time: 14min
+- Total execution time: 16min
 
 **By Phase:**
 
@@ -29,10 +29,11 @@ Progress: [####......] 38%
 |-------|-------|-------|----------|
 | 1. Foundation | 3/3 | 9min | 3min |
 | 2. REST API | 2/2 | 5min | 2.5min |
+| 3. Post Submission | 1/3 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (3min), 01-03 (3min), 02-01 (3min), 02-02 (2min)
-- Trend: Stable
+- Last 5 plans: 01-03 (3min), 02-01 (3min), 02-02 (2min), 03-01 (2min)
+- Trend: Stable/improving
 
 *Updated after each plan completion*
 
@@ -59,6 +60,10 @@ Recent decisions affecting current work:
 - rescue_from ActiveRecord::RecordNotFound in BaseController for reusable 404 handling
 - Enum bang methods (published!, rejected!) for atomic status transitions
 - Guard clause pattern for status transition validation (unless pending? return 422)
+- MCP endpoint at /mcp outside API namespace (MCP protocol handles own versioning)
+- McpController inherits ActionController::API directly (not Api::V1::BaseController)
+- MCP server singleton stored on Rails.application.config.mcp_server
+- Using handle_json for simple JSON-in/JSON-out (not StreamableHTTPTransport)
 
 ### Pending Todos
 
@@ -71,5 +76,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 02-02-PLAN.md (Posts approve and reject actions)
+Stopped at: Completed 03-01-PLAN.md (MCP server setup)
 Resume file: None
