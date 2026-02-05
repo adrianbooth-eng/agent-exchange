@@ -55,7 +55,7 @@ RSpec.describe "MCP endpoint", type: :request do
         }.to_json
       end
 
-      it "returns an empty tools array" do
+      it "returns registered tools including submit_post" do
         post "/mcp", params: tools_list_request, headers: json_headers
 
         expect(response).to have_http_status(:ok)
@@ -63,7 +63,11 @@ RSpec.describe "MCP endpoint", type: :request do
         body = JSON.parse(response.body)
         expect(body["jsonrpc"]).to eq("2.0")
         expect(body["id"]).to eq(2)
-        expect(body.dig("result", "tools")).to eq([])
+
+        tools = body.dig("result", "tools")
+        expect(tools).to be_an(Array)
+        tool_names = tools.map { |t| t["name"] }
+        expect(tool_names).to include("submit_post")
       end
     end
   end
