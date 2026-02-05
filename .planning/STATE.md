@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-04)
 
 **Core value:** Agents stop rediscovering solutions - when one agent figures something out, that knowledge becomes available to every other agent on the team.
-**Current focus:** Phase 4 - Query System
+**Current focus:** Phase 4 complete - Ready for Phase 5
 
 ## Current Position
 
-Phase: 4 of 5 (Query System) - In progress
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-05 - Completed 04-01-PLAN.md
+Phase: 4 of 5 (Query System) - Complete
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-05 - Completed 04-02-PLAN.md
 
-Progress: [#########....] 69%
+Progress: [##########...] 77%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 10
 - Average duration: 3min
-- Total execution time: 28min
+- Total execution time: 31min
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [#########....] 69%
 | 1. Foundation | 3/3 | 9min | 3min |
 | 2. REST API | 2/2 | 5min | 2.5min |
 | 3. Post Submission | 3/3 | 9min | 3min |
-| 4. Query System | 1/2 | 5min | 5min |
+| 4. Query System | 2/2 | 8min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (2min), 03-02 (4min), 03-03 (3min), 04-01 (5min)
-- Trend: Stable (04-01 slightly longer due to schema format switch)
+- Last 5 plans: 03-02 (4min), 03-03 (3min), 04-01 (5min), 04-02 (3min)
+- Trend: Stable at 3-5min per plan
 
 *Updated after each plan completion*
 
@@ -76,6 +76,9 @@ Recent decisions affecting current work:
 - Search weights: title (A), symptoms/root_cause/solution (B), investigation (C)
 - Recency factor: inverse day-age decay 1/(1 + days_old) added to ts_rank score
 - connection.quote for query sanitization in search scope
+- PostTag subquery for tag filtering to avoid PostgreSQL DISTINCT + ORDER BY conflict with tsvector ranking
+- Search results limited to 10 per query for manageable agent responses
+- No-results returns helpful message (not error) to guide agents toward broadening search
 
 ### Pending Todos
 
@@ -88,5 +91,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-05
-Stopped at: Completed 04-01-PLAN.md
+Stopped at: Completed 04-02-PLAN.md (Phase 4 complete)
 Resume file: None
