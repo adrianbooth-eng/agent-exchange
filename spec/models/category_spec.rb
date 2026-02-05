@@ -4,6 +4,7 @@ RSpec.describe Category, type: :model do
   describe "associations" do
     it { is_expected.to belong_to(:parent).class_name("Category").optional }
     it { is_expected.to have_many(:children).class_name("Category").with_foreign_key(:parent_id).dependent(:destroy) }
+    it { is_expected.to have_many(:posts).dependent(:restrict_with_error) }
   end
 
   describe "validations" do

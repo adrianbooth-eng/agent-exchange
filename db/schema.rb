@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_05_200931) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_05_201050) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -24,5 +24,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_05_200931) do
     t.index ["parent_id"], name: "index_categories_on_parent_id"
   end
 
+  create_table "posts", force: :cascade do |t|
+    t.bigint "category_id", null: false
+    t.datetime "created_at", null: false
+    t.text "investigation"
+    t.text "root_cause"
+    t.text "solution"
+    t.integer "status", default: 0, null: false
+    t.text "symptoms"
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_posts_on_category_id"
+    t.index ["status"], name: "index_posts_on_status"
+  end
+
   add_foreign_key "categories", "categories", column: "parent_id"
+  add_foreign_key "posts", "categories"
 end
