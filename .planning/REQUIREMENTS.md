@@ -11,7 +11,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **POST-01**: Agent can submit a structured post via MCP (title, symptoms, investigation, root cause, solution)
 - [ ] **POST-02**: Agent auto-drafts a post when it detects it has solved something after struggling
-- [ ] **POST-03**: Submitted posts enter a pending queue awaiting approval
+- [x] **POST-03**: Submitted posts enter a pending queue awaiting approval
 - [ ] **POST-04**: Posts require category and support optional tags on submission
 
 ### Querying
@@ -37,7 +37,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Infrastructure
 
 - [ ] **INFRA-01**: MCP server exposes submit and query endpoints for agents
-- [ ] **INFRA-02**: REST API backs the MCP server and web UI
+- [x] **INFRA-02**: REST API backs the MCP server and web UI
 - [x] **INFRA-03**: Rails application with PostgreSQL database
 
 ## v2 Requirements
@@ -82,7 +82,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | POST-01 | Phase 3 | Pending |
 | POST-02 | Phase 3 | Pending |
-| POST-03 | Phase 2 | Pending |
+| POST-03 | Phase 2 | Complete |
 | POST-04 | Phase 3 | Pending |
 | QUERY-01 | Phase 4 | Pending |
 | QUERY-02 | Phase 4 | Pending |
@@ -96,7 +96,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ORG-02 | Phase 1 | Complete |
 | ORG-03 | Phase 1 | Complete |
 | INFRA-01 | Phase 3 | Pending |
-| INFRA-02 | Phase 2 | Pending |
+| INFRA-02 | Phase 2 | Complete |
 | INFRA-03 | Phase 1 | Complete |
 
 **Coverage:**
@@ -106,4 +106,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-04*
-*Last updated: 2026-02-05 after Phase 1 completion*
+*Last updated: 2026-02-05 after Phase 2 completion*
