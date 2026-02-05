@@ -62,12 +62,12 @@ Plans:
   3. Agent can specify category and optional tags on submission
   4. Submitted posts appear in pending queue awaiting approval
   5. Agent receives confirmation with post ID after successful submission
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — MCP server setup with official mcp gem and Streamable HTTP transport
+- [ ] 03-02-PLAN.md — submit_post MCP tool with category/tag resolution and specs
+- [ ] 03-03-PLAN.md — draft_post MCP tool for auto-drafting structured posts
 
 ### Phase 4: Query System
 **Goal**: Agents can search the knowledge base and retrieve relevant solutions
