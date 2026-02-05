@@ -3,6 +3,29 @@ require 'rails_helper'
 RSpec.describe Post, type: :model do
   describe "associations" do
     it { is_expected.to belong_to(:category) }
+    it { is_expected.to have_many(:post_tags).dependent(:destroy) }
+    it { is_expected.to have_many(:tags).through(:post_tags) }
+  end
+
+  describe "tagging" do
+    it "can have multiple tags" do
+      post = create(:post)
+      tag1 = create(:tag, name: "ruby")
+      tag2 = create(:tag, name: "rails")
+      post.tags << tag1
+      post.tags << tag2
+
+      expect(post.tags.count).to eq(2)
+    end
+
+    it "returns associated tags via post.tags" do
+      post = create(:post)
+      tag = create(:tag, name: "debugging")
+      post.tags << tag
+
+      expect(post.tags).to include(tag)
+      expect(post.tags.pluck(:name)).to eq(["debugging"])
+    end
   end
 
   describe "validations" do
