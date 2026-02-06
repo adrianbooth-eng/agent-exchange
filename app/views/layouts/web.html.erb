@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Agent Exchange" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="application-name" content="Agent Exchange">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="<%= root_path %>" class="nav-brand">Agent Exchange</a>
+        <div class="nav-links">
+          <a href="<%= pending_posts_path %>">Pending</a>
+          <a href="<%= posts_path %>">Browse</a>
+          <a href="<%= search_posts_web_path %>">Search</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <% if notice %>
+        <div class="flash-notice"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="flash-alert"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>

@@ -1,6 +1,19 @@
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
+  # Web UI routes
+  scope module: :web do
+    root "posts#pending"
+    get "posts/pending", to: "posts#pending", as: :pending_posts
+    get "posts/search", to: "posts#search", as: :search_posts_web
+    resources :posts, only: [ :index, :show, :edit, :update ] do
+      member do
+        patch :approve
+        patch :reject
+      end
+    end
+  end
+
   # API v1 namespace
   namespace :api do
     namespace :v1 do
