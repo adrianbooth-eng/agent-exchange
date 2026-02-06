@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-04)
 
 ## Current Position
 
-Phase: 4 of 5 (Query System) - COMPLETE
-Plan: 2 of 2 in current phase
-Status: Phase complete, verified
-Last activity: 2026-02-05 - Phase 4 verified
+Phase: 5 of 5 (Web UI)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-02-06 - Completed 05-01-PLAN.md
 
-Progress: [########..] 80%
+Progress: [##########.] 85%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
+- Total plans completed: 11
 - Average duration: 3min
-- Total execution time: 31min
+- Total execution time: 35min
 
 **By Phase:**
 
@@ -31,9 +31,10 @@ Progress: [########..] 80%
 | 2. REST API | 2/2 | 5min | 2.5min |
 | 3. Post Submission | 3/3 | 9min | 3min |
 | 4. Query System | 2/2 | 8min | 4min |
+| 5. Web UI | 1/3 | 4min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (4min), 03-03 (3min), 04-01 (5min), 04-02 (3min)
+- Last 5 plans: 03-03 (3min), 04-01 (5min), 04-02 (3min), 05-01 (4min)
 - Trend: Stable at 3-5min per plan
 
 *Updated after each plan completion*
@@ -79,6 +80,10 @@ Recent decisions affecting current work:
 - PostTag subquery for tag filtering to avoid PostgreSQL DISTINCT + ORDER BY conflict with tsvector ranking
 - Search results limited to 10 per query for manageable agent responses
 - No-results returns helpful message (not error) to guide agents toward broadening search
+- Web::BaseController inherits ApplicationController (not ActionController::API) for full HTML rendering and CSRF
+- Web routes in root scope module :web for clean URLs like /posts/pending
+- Post card partial with show_actions local for reuse with and without approve/reject buttons
+- CSS custom properties for consistent theming across all web views
 
 ### Pending Todos
 
@@ -90,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-05
-Stopped at: Phase 4 complete and verified
+Last session: 2026-02-06
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
