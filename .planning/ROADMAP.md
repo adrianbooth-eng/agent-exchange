@@ -94,12 +94,12 @@ Plans:
   2. Developer can browse published posts with pagination
   3. Developer can search the knowledge base using the same search as agents
   4. Developer can edit any published post and save changes
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
-- [ ] 05-03: TBD
+- [ ] 05-01-PLAN.md — Web foundation, layout, CSS, and pending posts approval queue (UI-01)
+- [ ] 05-02-PLAN.md — Published posts browsing with pagination, detail view, and search (UI-02, UI-03)
+- [ ] 05-03-PLAN.md — Edit published posts with form and full verification (UI-04)
 
 ## Progress
 
