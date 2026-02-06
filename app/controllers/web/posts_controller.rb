@@ -13,6 +13,24 @@ module Web
       @post = Post.includes(:category, :tags).find(params[:id])
     end
 
+    def edit
+      @post = Post.includes(:category, :tags).find(params[:id])
+      @categories = Category.order(:name)
+      @tags = Tag.order(:name)
+    end
+
+    def update
+      @post = Post.includes(:category, :tags).find(params[:id])
+
+      if @post.update(post_params)
+        redirect_to post_path(@post), notice: "Post updated successfully"
+      else
+        @categories = Category.order(:name)
+        @tags = Tag.order(:name)
+        render :edit, status: :unprocessable_entity
+      end
+    end
+
     def search
       @query = params[:query]
       @posts = @query.present? ? Post.search(@query).limit(20) : []
@@ -42,6 +60,12 @@ module Web
 
       @post.rejected!
       redirect_to pending_posts_path, notice: "Post rejected"
+    end
+
+    private
+
+    def post_params
+      params.require(:post).permit(:title, :symptoms, :investigation, :root_cause, :solution, :category_id, tag_ids: [])
     end
   end
 end

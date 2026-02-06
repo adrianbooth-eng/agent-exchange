@@ -1,0 +1,5 @@
+<%= link_to "Back to post", post_path(@post), class: "back-link" %>
+
+<h1>Edit Post</h1>
+
+<%= render "form", post: @post, categories: @categories, tags: @tags %>

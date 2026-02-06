@@ -166,6 +166,101 @@ RSpec.describe "Web::Posts", type: :request do
     end
   end
 
+  describe "GET /posts/:id/edit" do
+    let!(:published_post) { create(:post, :published, title: "Original Title", category: category) }
+
+    it "returns 200 and shows edit form" do
+      get "/posts/#{published_post.id}/edit", headers: chrome_headers
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Edit Post")
+      expect(response.body).to include("Original Title")
+    end
+
+    it "pre-fills the category select" do
+      get "/posts/#{published_post.id}/edit", headers: chrome_headers
+
+      expect(response.body).to include(category.name)
+    end
+
+    it "pre-fills content fields" do
+      get "/posts/#{published_post.id}/edit", headers: chrome_headers
+
+      body = response.body
+      expect(body).to include("post_symptoms")
+      expect(body).to include("post_root_cause")
+      expect(body).to include("post_solution")
+      # Text areas contain content (HTML-escaped)
+      expect(body).to include(CGI.escapeHTML(published_post.root_cause))
+      expect(body).to include(CGI.escapeHTML(published_post.solution))
+    end
+  end
+
+  describe "PATCH /posts/:id" do
+    let!(:published_post) { create(:post, :published, title: "Original Title", category: category) }
+    let(:new_category) { create(:category, name: "New Category") }
+
+    context "with valid params" do
+      it "updates the post and redirects to show page with notice" do
+        patch "/posts/#{published_post.id}", params: {
+          post: { title: "Updated Title" }
+        }, headers: chrome_headers
+
+        expect(response).to redirect_to(post_path(published_post))
+        follow_redirect!
+        expect(response.body).to include("Post updated successfully")
+      end
+
+      it "updates title, symptoms, root_cause, and solution" do
+        patch "/posts/#{published_post.id}", params: {
+          post: {
+            title: "Updated Title",
+            symptoms: "New symptoms",
+            root_cause: "New root cause",
+            solution: "New solution"
+          }
+        }, headers: chrome_headers
+
+        published_post.reload
+        expect(published_post.title).to eq("Updated Title")
+        expect(published_post.symptoms).to eq("New symptoms")
+        expect(published_post.root_cause).to eq("New root cause")
+        expect(published_post.solution).to eq("New solution")
+      end
+
+      it "updates the category" do
+        patch "/posts/#{published_post.id}", params: {
+          post: { category_id: new_category.id }
+        }, headers: chrome_headers
+
+        expect(published_post.reload.category).to eq(new_category)
+      end
+
+      it "updates tag_ids" do
+        tag1 = create(:tag, name: "ruby")
+        tag2 = create(:tag, name: "rails")
+
+        patch "/posts/#{published_post.id}", params: {
+          post: { tag_ids: [ tag1.id, tag2.id ] }
+        }, headers: chrome_headers
+
+        expect(published_post.reload.tags).to contain_exactly(tag1, tag2)
+      end
+    end
+
+    context "with invalid params" do
+      it "re-renders edit form with 422 status and error messages" do
+        patch "/posts/#{published_post.id}", params: {
+          post: { title: "" }
+        }, headers: chrome_headers
+
+        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response.body).to include("Edit Post")
+        expect(response.body).to include("Title")
+      end
+    end
+  end
+
   describe "PATCH /posts/:id/approve" do
     context "when post is pending" do
       let!(:pending_post) { create(:post, category: category) }
