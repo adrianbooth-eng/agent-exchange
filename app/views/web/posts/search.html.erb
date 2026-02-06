@@ -1,0 +1,25 @@
+<div class="page-header">
+  <h1>Search Knowledge Base</h1>
+</div>
+
+<%= form_with url: search_posts_web_path, method: :get, local: true do |f| %>
+  <div class="search-form">
+    <%= f.text_field :query, value: @query, placeholder: "Search for solutions...", class: "search-input", autofocus: true %>
+    <%= f.submit "Search", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<% if @query.present? && @posts.any? %>
+  <p><%= @posts.size %> result<%= @posts.size == 1 ? "" : "s" %> found</p>
+  <% @posts.each do |post| %>
+    <%= render partial: "post_card", locals: { post: post, show_actions: false } %>
+  <% end %>
+<% elsif @query.present? %>
+  <div class="empty-state">
+    <p>No results found for '<%= h @query %>'. Try different search terms.</p>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <p>Enter a search query to find solutions.</p>
+  </div>
+<% end %>

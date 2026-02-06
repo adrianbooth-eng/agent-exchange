@@ -13,6 +13,11 @@ module Web
       @post = Post.includes(:category, :tags).find(params[:id])
     end
 
+    def search
+      @query = params[:query]
+      @posts = @query.present? ? Post.search(@query).limit(20) : []
+    end
+
     def pending
       @posts = Post.pending.includes(:category, :tags).order(created_at: :desc)
     end
