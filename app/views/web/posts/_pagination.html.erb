@@ -1,0 +1,17 @@
+<% if @total_pages > 1 %>
+  <div class="pagination">
+    <% if @page > 1 %>
+      <%= link_to "Previous", posts_path(page: @page - 1), class: "btn btn-primary" %>
+    <% else %>
+      <span class="btn btn-primary btn-disabled">Previous</span>
+    <% end %>
+
+    <span class="pagination-info">Page <%= @page %> of <%= @total_pages %></span>
+
+    <% if @page < @total_pages %>
+      <%= link_to "Next", posts_path(page: @page + 1), class: "btn btn-primary" %>
+    <% else %>
+      <span class="btn btn-primary btn-disabled">Next</span>
+    <% end %>
+  </div>
+<% end %>

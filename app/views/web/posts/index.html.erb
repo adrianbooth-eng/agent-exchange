@@ -1,0 +1,15 @@
+<div class="page-header">
+  <h1>Published Posts <span class="count-badge"><%= @total_count %></span></h1>
+</div>
+
+<% if @posts.empty? %>
+  <div class="empty-state">
+    <p>No published posts yet.</p>
+  </div>
+<% else %>
+  <% @posts.each do |post| %>
+    <%= render partial: "post_card", locals: { post: post, show_actions: false } %>
+  <% end %>
+
+  <%= render partial: "pagination" %>
+<% end %>
