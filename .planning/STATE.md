@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-04)
 ## Current Position
 
 Phase: 5 of 5 (Web UI)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-06 - Completed 05-01-PLAN.md
+Last activity: 2026-02-06 - Completed 05-02-PLAN.md
 
-Progress: [##########.] 85%
+Progress: [###########.] 92%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 3min
-- Total execution time: 35min
+- Total execution time: 39min
 
 **By Phase:**
 
@@ -31,10 +31,10 @@ Progress: [##########.] 85%
 | 2. REST API | 2/2 | 5min | 2.5min |
 | 3. Post Submission | 3/3 | 9min | 3min |
 | 4. Query System | 2/2 | 8min | 4min |
-| 5. Web UI | 1/3 | 4min | 4min |
+| 5. Web UI | 2/3 | 8min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 03-03 (3min), 04-01 (5min), 04-02 (3min), 05-01 (4min)
+- Last 5 plans: 04-01 (5min), 04-02 (3min), 05-01 (4min), 05-02 (4min)
 - Trend: Stable at 3-5min per plan
 
 *Updated after each plan completion*
@@ -84,6 +84,10 @@ Recent decisions affecting current work:
 - Web routes in root scope module :web for clean URLs like /posts/pending
 - Post card partial with show_actions local for reuse with and without approve/reject buttons
 - CSS custom properties for consistent theming across all web views
+- PER_PAGE = 15 constant for pagination page size
+- Offset pagination (not cursor) for simplicity with published post counts
+- Search limited to 20 results via Post.search(query).limit(20)
+- Pagination partial extracted for reuse across paginated views
 
 ### Pending Todos
 
@@ -96,5 +100,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-06
-Stopped at: Completed 05-01-PLAN.md
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
