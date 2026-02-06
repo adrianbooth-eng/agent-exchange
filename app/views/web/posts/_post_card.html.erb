@@ -1,0 +1,47 @@
+<div class="post-card">
+  <h2><%= h post.title %></h2>
+  <div class="meta">
+    <%= h post.category.name %>
+    <% post.tags.each do |tag| %>
+      <span class="badge"><%= h tag.name %></span>
+    <% end %>
+    &middot; Submitted <%= time_ago_in_words(post.created_at) %> ago
+  </div>
+
+  <% if post.symptoms.present? %>
+    <div class="post-field">
+      <h3>Symptoms</h3>
+      <p><%= h post.symptoms %></p>
+    </div>
+  <% end %>
+
+  <% if post.investigation.present? %>
+    <div class="post-field">
+      <h3>Investigation</h3>
+      <p><%= h post.investigation %></p>
+    </div>
+  <% end %>
+
+  <% if post.root_cause.present? %>
+    <div class="post-field">
+      <h3>Root Cause</h3>
+      <p><%= h post.root_cause %></p>
+    </div>
+  <% end %>
+
+  <% if post.solution.present? %>
+    <div class="post-field">
+      <h3>Solution</h3>
+      <p><%= h post.solution %></p>
+    </div>
+  <% end %>
+
+  <% if local_assigns[:show_actions] %>
+    <div class="actions">
+      <% if post.pending? %>
+        <%= button_to "Approve", approve_post_path(post), method: :patch, class: "btn btn-approve" %>
+        <%= button_to "Reject", reject_post_path(post), method: :patch, class: "btn btn-reject" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

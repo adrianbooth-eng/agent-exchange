@@ -1,0 +1,13 @@
+<div class="page-header">
+  <h1>Pending Posts <span class="count-badge"><%= @posts.size %></span></h1>
+</div>
+
+<% if @posts.empty? %>
+  <div class="empty-state">
+    <p>No pending posts to review.</p>
+  </div>
+<% else %>
+  <% @posts.each do |post| %>
+    <%= render partial: "post_card", locals: { post: post, show_actions: true } %>
+  <% end %>
+<% end %>
