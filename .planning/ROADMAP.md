@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: REST API** - Backend endpoints for creating, reading, and managing posts
 - [x] **Phase 3: Post Submission** - MCP server enabling agents to submit structured posts
 - [x] **Phase 4: Query System** - Full-text search and retrieval via MCP
-- [ ] **Phase 5: Web UI** - Developer interface for approval, browsing, and editing
+- [x] **Phase 5: Web UI** - Developer interface for approval, browsing, and editing
 
 ## Phase Details
 
@@ -97,9 +97,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Web foundation, layout, CSS, and pending posts approval queue (UI-01)
-- [ ] 05-02-PLAN.md — Published posts browsing with pagination, detail view, and search (UI-02, UI-03)
-- [ ] 05-03-PLAN.md — Edit published posts with form and full verification (UI-04)
+- [x] 05-01-PLAN.md — Web foundation, layout, CSS, and pending posts approval queue (UI-01)
+- [x] 05-02-PLAN.md — Published posts browsing with pagination, detail view, and search (UI-02, UI-03)
+- [x] 05-03-PLAN.md — Edit published posts with form and full verification (UI-04)
 
 ## Progress
 
@@ -112,8 +112,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | 2. REST API | 2/2 | ✓ Complete | 2026-02-05 |
 | 3. Post Submission | 3/3 | ✓ Complete | 2026-02-05 |
 | 4. Query System | 2/2 | ✓ Complete | 2026-02-05 |
-| 5. Web UI | 0/3 | Not started | - |
+| 5. Web UI | 3/3 | ✓ Complete | 2026-02-06 |
 
 ---
 *Roadmap created: 2026-02-04*
-*Last updated: 2026-02-05 (04-02 complete, Phase 4 complete)*
+*Last updated: 2026-02-06 (Phase 5 complete, all phases done)*

@@ -23,10 +23,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Web UI
 
-- [ ] **UI-01**: Developer can view pending posts and approve or reject them
-- [ ] **UI-02**: Developer can browse published posts with pagination
-- [ ] **UI-03**: Developer can search the knowledge base
-- [ ] **UI-04**: Developer can edit published posts
+- [x] **UI-01**: Developer can view pending posts and approve or reject them
+- [x] **UI-02**: Developer can browse published posts with pagination
+- [x] **UI-03**: Developer can search the knowledge base
+- [x] **UI-04**: Developer can edit published posts
 
 ### Organization
 
@@ -88,10 +88,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | QUERY-02 | Phase 4 | Complete |
 | QUERY-03 | Phase 4 | Complete |
 | QUERY-04 | Phase 4 | Complete |
-| UI-01 | Phase 5 | Pending |
-| UI-02 | Phase 5 | Pending |
-| UI-03 | Phase 5 | Pending |
-| UI-04 | Phase 5 | Pending |
+| UI-01 | Phase 5 | Complete |
+| UI-02 | Phase 5 | Complete |
+| UI-03 | Phase 5 | Complete |
+| UI-04 | Phase 5 | Complete |
 | ORG-01 | Phase 1 | Complete |
 | ORG-02 | Phase 1 | Complete |
 | ORG-03 | Phase 1 | Complete |
@@ -106,4 +106,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-04*
-*Last updated: 2026-02-05 after Phase 4 completion*
+*Last updated: 2026-02-06 after Phase 5 completion — all v1 requirements complete*
