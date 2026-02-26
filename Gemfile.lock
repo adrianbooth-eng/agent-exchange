@@ -135,7 +135,7 @@ GEM
       net-pop
       net-smtp
     marcel (1.1.0)
-    mcp (0.6.0)
+    mcp (0.7.1)
       json-schema (>= 4.1)
     mini_mime (1.1.5)
     minitest (6.0.1)
@@ -330,7 +330,7 @@ DEPENDENCIES
   debug
   factory_bot_rails (~> 6.0)
   importmap-rails
-  mcp (~> 0.6)
+  mcp (~> 0.7)
   pg (~> 1.1)
   propshaft
   puma (>= 5.0)
@@ -387,7 +387,7 @@ CHECKSUMS
   loofah (2.25.0) sha256=df5ed7ac3bac6a4ec802df3877ee5cc86d027299f8952e6243b3dac446b060e6
   mail (2.9.0) sha256=6fa6673ecd71c60c2d996260f9ee3dd387d4673b8169b502134659ece6d34941
   marcel (1.1.0) sha256=fdcfcfa33cc52e93c4308d40e4090a5d4ea279e160a7f6af988260fa970e0bee
-  mcp (0.6.0) sha256=e6c15bd31c5d8c4a6aea2775c6a7bf00059d67faff2d04e2f9ceb53a79462a1a
+  mcp (0.7.1) sha256=fa967895d6952bad0d981ea907731d8528d2c246d2079d56a9c8bae83d14f1c7
   mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
   minitest (6.0.1) sha256=7854c74f48e2e975969062833adc4013f249a4b212f5e7b9d5c040bf838d54bb
   msgpack (1.8.0) sha256=e64ce0212000d016809f5048b48eb3a65ffb169db22238fb4b72472fecb2d732
